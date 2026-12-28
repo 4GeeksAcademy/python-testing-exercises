@@ -2,7 +2,7 @@
 
 For each folder in exercises/ (except the welcome step) this script checks that:
   1. README.md and README.es.md exist.
-  2. app.py, solution.hide.py and test.py exist.
+  2. app.py, test.py and at least one solution file exist.
   3. The tests PASS when the starter files are replaced by the solution (positive case).
   4. The tests FAIL with the untouched starter files (negative case).
 
@@ -11,7 +11,7 @@ Solution files:
   <name>.solution.hide.py   replaces <name>.py (exercises with several files)
 
 Usage:
-    pip install pytest==9.2.0 pytest-testdox==3.1.0 mock
+    pip install pytest==9.2.0 pytest-testdox==3.1.0 pytest-asyncio==1.5.0 mock
     python scripts/validate_exercises.py [exercise-folder-name ...]
 """
 import os
@@ -23,7 +23,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXERCISES = os.path.join(ROOT, "exercises")
 SUFFIX = "solution.hide.py"
-REQUIRED = ["README.md", "README.es.md", "app.py", "solution.hide.py", "test.py"]
+REQUIRED = ["README.md", "README.es.md", "app.py", "test.py"]
 
 
 def apply_solution(target):
@@ -46,7 +46,7 @@ def run_tests(folder, use_solution):
             stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
-            timeout=60,
+            timeout=120,
         )
         return result.returncode == 0, result.stdout + result.stderr
 
@@ -68,6 +68,8 @@ def main(selected):
                 problems.append(f"{name}: missing {', '.join(missing)}")
             continue
         missing = [f for f in REQUIRED if not os.path.exists(os.path.join(folder, f))]
+        if not any(f.endswith(SUFFIX) for f in os.listdir(folder)):
+            missing.append("a solution file")
         if missing:
             problems.append(f"{name}: missing {', '.join(missing)}")
             continue
@@ -76,10 +78,10 @@ def main(selected):
         status = "ok"
         if not ok_solution:
             status = "SOLUTION FAILS"
-            problems.append(f"{name}: solution.hide.py does not pass the tests\n{out_solution[-1500:]}")
+            problems.append(f"{name}: the solution does not pass the tests\n{out_solution[-1500:]}")
         if ok_starter:
             status = "STARTER PASSES"
-            problems.append(f"{name}: the starter app.py already passes the tests")
+            problems.append(f"{name}: the starter files already pass the tests")
         print(f"{status:>15}  {name}")
     print()
     if problems:

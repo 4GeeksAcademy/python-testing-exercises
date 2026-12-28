@@ -24,6 +24,6 @@ jobs:
     - uses: actions/setup-python@v5
       with:
         python-version: "3.15"
-    - run: pip install pytest==9.2.0 pytest-testdox==3.1.0 mock
+    - run: pip install pytest==9.2.0 pytest-testdox==3.1.0 pytest-asyncio==1.5.0 mock
     - name: Solutions pass and starters fail
       run: python scripts/validate_exercises.py
