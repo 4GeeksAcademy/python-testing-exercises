@@ -26,6 +26,6 @@ In this LearnPack you will solve small problems with data, and choose the right 
 
 > **Exercise `021`:** the starter program already prints the right result. The tests also check that you use a comprehension.
 
-Write the code yourself, without AI. You only need what you have already learned: variables, conditionals, loops, functions, lists, tuples, sets and dictionaries.
+Write the code yourself. You can use AI to ask questions and to move forward when you get stuck, but don't ask it to write the code for you. You only need what you have already learned: variables, conditionals, loops, functions, lists, tuples, sets and dictionaries.
 
 Click **Next →** in the top right corner when you are ready.
