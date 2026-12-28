@@ -1,31 +1,47 @@
-# `000` Te damos la bienvenida a Colecciones anidadas en Python
+# `000` Te damos la bienvenida a Testing en Python
 
 ¡Nos entusiasma mucho tenerte aquí! 🎉
 
-En este LearnPack vas a resolver pequeños problemas con datos y elegir la colección adecuada para cada uno.
+Hasta ahora hacías clic en **Test** y los tests de otra persona comprobaban tu código. En este LearnPack es al revés: el código ya está escrito y **los tests los escribes tú**.
 
 ## ¿Qué vas a practicar?
 
 | Ejercicios | Qué practicas |
 | ---------- | ------------- |
-| `001-004` | Posiciones, slices y cambios en listas |
-| `005-007` | Cuadrículas: listas de listas |
-| `008-009` | Dos nombres para la misma lista, y cómo copiarla |
-| `010-011` | Retornar y desempaquetar tuplas |
-| `012-013` | Sets: comparar grupos y quitar repetidos |
-| `014-019` | Diccionarios: contar, agrupar, unir y consultar |
-| `020-022` | Comprehensions de listas y diccionarios |
-| `023-025` | Datos anidados: listas de diccionarios y diccionarios dentro de otros |
+| `001-002` | Escribir un test y elegir los valores donde se esconden los bugs |
+| `003-004` | `parametrize` y errores que deben ocurrir |
+| `005-006` | Fixtures y archivos que no dejan rastro |
+| `007-008` | Sustituir un servicio y probar código asíncrono |
+| `009` | Escribir el código a partir de los tests |
+| `010` | Una suite completa, contra diez bugs |
 
 ## Cómo trabajar cada ejercicio
 
-1. Lee las instrucciones.
-2. Haz clic en **Run** para ver qué hace el código inicial. Algunos programas tienen un error a propósito.
-3. Escribe tu solución en `app.py`.
-4. Haz clic en **Test** y repite hasta que pasen todos los tests.
+1. Lee las instrucciones y `app.py`. El código es correcto, así que no lo cambies.
+2. Escribe tus tests en `test_<tema>.py`.
+3. Ejecútalos en la terminal, por ejemplo:
 
-> **Ejercicio `021`:** el programa inicial ya imprime el resultado correcto. Los tests también comprueban que usas un comprehension.
+   ```bash
+   pytest exercises/001-your-first-test/test_minutes.py
+   ```
 
-Escribe tú el código. Puedes usar la IA para hacer consultas y para avanzar cuando te atasques, pero no le pidas que escriba el código por ti. Solo necesitas lo que ya aprendiste: variables, condicionales, bucles, funciones, listas, tuplas, sets y diccionarios.
+4. Haz clic en **Test** y repite hasta que todo pase.
+
+## ¿Quién prueba los tests?
+
+Un test que siempre pasa no sirve de nada. Por eso **Test** hace dos cosas:
+
+- Ejecuta tus tests con el código correcto. Deben **pasar**.
+- Los ejecuta otra vez con versiones rotas del código. Deben **fallar**.
+
+Si tus tests no notan un bug, verás una pista como esta:
+
+```text
+1 of 4 bugs not caught. Look at: the limit itself
+```
+
+> No abras `mutants.hide.py` antes de terminar: contiene los bugs.
+
+Escribe tú el código. Puedes usar la IA para hacer consultas y para avanzar cuando te atasques, pero no le pidas que escriba los tests por ti. Solo necesitas lo que ya aprendiste: funciones, listas, diccionarios, archivos, `raise` y `async`.
 
 Haz clic en **Next →** en la esquina superior derecha cuando quieras empezar.

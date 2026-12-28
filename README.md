@@ -1,39 +1,37 @@
 <!-- hide -->
 
-# 🐍 Python Nested Collections at 4Geeks Academy
+# 🐍 Python Testing at 4Geeks Academy
 
-> By [@ehiber](https://github.com/ehiber) and [other contributors](https://github.com/4GeeksAcademy/python-nested-collections-exercises/graphs/contributors) at [4Geeks Academy](https://4geeks.com/)
+> By [@ehiber](https://github.com/ehiber) and [other contributors](https://github.com/4GeeksAcademy/python-testing-exercises/graphs/contributors) at [4Geeks Academy](https://4geeks.com/)
 
-_Estas instrucciones también están disponibles en [Español](https://github.com/4GeeksAcademy/python-nested-collections-exercises/blob/main/README.es.md) :es:_
+_Estas instrucciones también están disponibles en [Español](https://github.com/4GeeksAcademy/python-testing-exercises/blob/main/README.es.md) :es:_
 
 <!-- endhide -->
 
-### 25 auto-graded Python exercises
+### 10 auto-graded Python exercises
 
-Practice lists, tuples, sets, dictionaries and comprehensions, and combine them to work with nested data.
+Now you write the tests. Each exercise checks them against broken versions of the code: a good test is one that fails when it has to.
 
 ## What will you practice?
 
 | Exercises | What you practice |
 | --------- | ----------------- |
-| `001-004` | Positions, slices and changes in lists |
-| `005-007` | Grids: lists of lists |
-| `008-009` | Two names for the same list, and how to copy it |
-| `010-011` | Return and unpack tuples |
-| `012-013` | Sets: compare groups and remove repeated values |
-| `014-019` | Dictionaries: count, group, merge and look up |
-| `020-022` | List and dictionary comprehensions |
-| `023-025` | Nested data: lists of dictionaries and dictionaries inside others |
+| `001-002` | Write a test, and choose the values where bugs hide |
+| `003-004` | `parametrize` and errors that must happen |
+| `005-006` | Fixtures and files that don't leave a trace |
+| `007-008` | Replace a service, and test asynchronous code |
+| `009` | Write the code from the tests |
+| `010` | A complete suite, against ten bugs |
 
-- **Difficulty:** beginner
-- **Duration:** about 5 and a half hours
-- **Before you start:** you need variables, conditionals, loops and functions, and a first look at lists and dictionaries.
+- **Difficulty:** intermediate
+- **Duration:** about 4 hours
+- **Before you start:** you need functions, lists, dictionaries, files, `raise`, and `async` and `await`.
 
 <!-- hide -->
 
 ## One-click installation (recommended)
 
-Open in [Codespaces](https://codespaces.new/?repo=4GeeksAcademy/python-nested-collections-exercises).
+Open in [Codespaces](https://codespaces.new/?repo=4GeeksAcademy/python-testing-exercises).
 
 > Once VS Code is open, LearnPack should start automatically. If it doesn't, run `learnpack start` in the terminal.
 
@@ -45,14 +43,14 @@ Open in [Codespaces](https://codespaces.new/?repo=4GeeksAcademy/python-nested-co
 
 ```bash
 npm i @learnpack/learnpack -g && learnpack plugins:install @learnpack/python
-pip3 install pytest==9.2.0 pytest-testdox==3.1.0 mock
+pip3 install pytest==9.2.0 pytest-testdox==3.1.0 pytest-asyncio==1.5.0 mock
 ```
 
 3. Clone this repository and start the exercises:
 
 ```bash
-git clone https://github.com/4GeeksAcademy/python-nested-collections-exercises.git
-cd python-nested-collections-exercises
+git clone https://github.com/4GeeksAcademy/python-testing-exercises.git
+cd python-testing-exercises
 learnpack start
 ```
 
@@ -63,16 +61,17 @@ learnpack start
 Each exercise folder contains:
 
 1. `README.md` / `README.es.md`: the instructions (English / Spanish).
-2. `app.py`: the starter file where you write your solution.
-3. `test.py`: the automatic grading tests. You don't need to open it, but you can read it if you are stuck.
+2. `app.py`: the code that you'll test. It's correct, except in exercise `009`, where you write it.
+3. `test_<topic>.py`: **your tests**. You write them here.
+4. `test.py`: the automatic grader. It runs your tests with the correct code and with broken versions.
 
 Click **Run** to execute your `app.py` and **Test** to grade it.
 
 ## Keep practicing
 
-- [Master Python: Strings and Collections](https://github.com/4GeeksAcademy/master-python-collections-exercises/blob/main/README.md): more exercises.
-- [Python File Formats](https://github.com/4GeeksAcademy/python-file-formats-exercises/blob/main/README.md): when you have learned to open files.
+- [Python Debugging](https://github.com/4GeeksAcademy/python-debugging-exercises/blob/main/README.md): find and fix the bugs that your tests discover.
+- [Python Async Programming](https://github.com/4GeeksAcademy/python-async-exercises/blob/main/README.md): to review `async`, `await` and `gather`.
 
 ## Contributors
 
-Some exercises come from [master-python-collections-exercises](https://github.com/4GeeksAcademy/master-python-collections-exercises) and [python-lists-loops-programming-exercises](https://github.com/4GeeksAcademy/python-lists-loops-programming-exercises), and the [changelog](https://github.com/4GeeksAcademy/python-nested-collections-exercises/blob/main/CHANGELOG.md) lists them. Thanks to [Alejandro Sánchez (alesanchezr)](https://github.com/alesanchezr), [Paolo (plucodev)](https://github.com/plucodev), [Marco Gómez (marcogonzalo)](https://github.com/marcogonzalo) and [every contributor](https://github.com/4GeeksAcademy/python-nested-collections-exercises/graphs/contributors). Found a typo or a bug? [Open an issue](https://github.com/4GeeksAcademy/python-nested-collections-exercises/issues/new).
+Thanks to [every contributor](https://github.com/4GeeksAcademy/python-testing-exercises/graphs/contributors). Found a typo or a bug? [Open an issue](https://github.com/4GeeksAcademy/python-testing-exercises/issues/new).
